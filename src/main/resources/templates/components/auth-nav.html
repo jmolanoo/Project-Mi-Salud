@@ -1,0 +1,20 @@
+<html xmlns:th="http://www.thymeleaf.org">
+    <ul th:fragment="auth-nav" class="nav p-3">
+        <li class="nav-item">
+          <a th:href="@{/home/MiSalud}">
+            <img src="/img/logo-2.png" alt="" width="80" height="50">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a th:text="#{home}" th:href="@{/home/MiSalud}" class="nav-link"></a>
+        </li>
+        <li class="nav-item dropdown">
+          <a  th:text="#{lenguage}" aria-label="#{lenguage}" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" th:href="@{/change-language?lang=es}">Español</a></li>
+            <li><a class="dropdown-item" th:href="@{/change-language?lang=en}">English</a></li>
+            <li><a class="dropdown-item" th:href="@{/change-language?lang=pt}">Portuguese</a></li>
+          </ul>
+        </li>
+      </ul>
+</html>

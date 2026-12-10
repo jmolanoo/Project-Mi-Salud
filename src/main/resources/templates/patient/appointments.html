@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Bootstrap 5.3.3 CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!--Custom CSS-->
+    <link rel="stylesheet" href="/styles/patient.css">
+    <link rel="stylesheet" href="/styles/components.css">
+    <!--Tab-->
+    <title>Portal: Mi Salud | patient</title>
+    <link rel="shortcut icon" href="/img/tab-icon.png" type="image/x-icon">
+</head>
+<body>
+    <!--patient-navbar from shared_components-->
+    <div th:replace="~{components/portal-bar :: portal-bar}"></div>
+    <div th:replace="~{components/patient-navbar :: patient-navbar}"></div>
+    <div class="container mt-4">
+        <ul class="nav nav-pills" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button th:text="#{yourScheduledAppointments}" aria-label="#{yourScheduledAppointments}" class="nav-link active" id="scheduled-tab" data-bs-toggle="tab" data-bs-target="#scheduled" type="button" role="tab" aria-controls="scheduled" aria-selected="true"></button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button th:text="#{scheduleAnAppointment}" aria-label="#{scheduleAnAppointment}" class="nav-link" id="new-tab" data-bs-toggle="tab" data-bs-target="#new" type="button" role="tab" aria-controls="new" aria-selected="false"></button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button th:text="#{AppointmentsHistory}" aria-label="#{AppointmentsHistory}" class="nav-link" id="agenda-tab" data-bs-toggle="tab" data-bs-target="#agenda" type="button" role="tab" aria-controls="agenda" aria-selected="false"></button>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <hr>
+            <div class="tab-pane fade show active" id="scheduled" role="tabpanel" aria-labelledby="scheduled-tab">
+                <h2 class="mb-4" th:text="#{scheduledMedicalAppointments}" aria-label="#{scheduledMedicalAppointments}"></h2>
+                <div class="row">
+                    <div class="col-12 mb-5" th:if="${scheduledAppointments.isEmpty()}">
+                        <div class="d-flex justify-content-center align-items-center flex-column mt-4">
+                            <div class="mt-3">
+                                <img src="/img/no-have-preview.png" alt="doctor" class="img-fluid" style="width: 400px;">
+                                <div class="action-buttons d-flex justify-content-center align-items-center flex-column">
+                                    <h5 th:text="#{noAppointments}" aria-label="#{noAppointments}"></h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3" th:each="appointment : ${scheduledAppointments}">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="#{appointmentFor} + ${#messages.msg('appointment.type.' + appointment.doctor.medicalSpecialty)}"></h5>
+                                <p class="card-text">
+                                    <strong th:text="#{date}" aria-label="#{date}"></strong> <span th:text="${#temporals.format(appointment.date, 'dd/MM/yyyy')}"></span><br>
+                                    <strong th:text="#{time}" aria-label="#{time}"></strong> <span th:text="${#temporals.format(appointment.time, 'hh:mm a')}"></span><br>
+                                    <strong th:text="#{place}" aria-label="#{place}"></strong> <span th:text="${#messages.msg('appointment.place.' + appointment.place)}"></span><br>
+                                    <strong th:text="#{attendedBy}" aria-label="#{attendedBy}"></strong> <span th:text="${appointment.doctor.firstName + ' ' + appointment.doctor.lastName}"></span><br>
+                                </p>
+                                <div class="action-buttons d-flex justify-content-between">
+                                    <button th:text="#{moreDetails}" aria-label="#{moreDetails}" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#viewModal" th:data-appointment-id="${appointment.id}" th:data-appointment-place="${#messages.msg('appointment.place.' + appointment.place)}" th:data-appointment-date="${#temporals.format(appointment.date, 'dd/MM/yyyy')}" th:data-appointment-time="${#temporals.format(appointment.time, 'hh:mm a')}" th:data-appointment-doctor="${appointment.doctor.firstName + ' ' + appointment.doctor.lastName}"></button>
+                                    <form th:action="@{/patient/appointments/cancel}" method="post" class="d-inline">
+                                        <input type="hidden" name="appointmentId" th:value="${appointment.id}" />
+                                        <button th:text="#{cancel}" aria-label="#{cancel}" type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal" th:data-appointment-id="${appointment.id}" th:data-appointment-place="${#messages.msg('appointment.place.' + appointment.place)}" th:data-appointment-date="${appointment.date}" th:data-appointment-time="${#temporals.format(appointment.time, 'hh:mm a')}" th:data-appointment-doctor="${appointment.doctor.firstName + ' ' + appointment.doctor.lastName}"></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="viewModalLabel" th:text="#{appointmentDetails}" aria-label="#{appointmentDetails}"></h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong th:text="#{date}" aria-label="#{date}"></strong> <span id="viewAppointmentDate"></span></p>
+                            <p><strong th:text="#{time}" aria-label="#{time}"></strong> <span id="viewAppointmentTime"></span></p>
+                            <p><strong th:text="#{place}" aria-label="#{place}"></strong> <span id="viewAppointmentPlace"></span></p>
+                            <p><strong th:text="#{attendedBy}" aria-label="#{attendedBy}"></strong> <span id="viewAppointmentDoctor"></span></p>
+                            <hr>
+                            <h6 th:text="#{recomendations}" aria-label="#{recomendations}"></h6>
+                            <ul>
+                                <li th:text="#{recomendation1}" aria-label="#{recomendation1}"></li>
+                                <li th:text="#{recomendation2}" aria-label="#{recomendation2}"></li>
+                            </ul>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{close}" aria-label="#{close}"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="cancelModalLabel" th:text="#{confirmCancel}" aria-label="#{confirmCancel}"></h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="cancelAppointmentId" />
+                            <p><strong th:text="#{date}" aria-label="#{date}"></strong> <span id="cancelAppointmentDate"></span></p>
+                            <p><strong th:text="#{time}" aria-label="#{time}"></strong> <span id="cancelAppointmentTime"></span></p>
+                            <p><strong th:text="#{place}" aria-label="#{place}"></strong> <span id="cancelAppointmentPlace"></span></p>
+                            <p><strong th:text="#{attendedBy}" aria-label="#{attendedBy}"></strong> <span id="cancelAppointmentDoctor"></span></p>
+                            <strong th:text="#{cancelAppointment}" aria-label="#{cancelAppointment}"></strong>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{cancel}" aria-label="#{cancel}"></button>
+                            <button type="button" class="btn btn-danger" id="confirmCancelButton" th:text="#{confirm}" aria-label="#{confirm}"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show mb-5" id="new" role="tabpanel" aria-labelledby="new-tab">
+                <h2 class="mb-4" th:text="#{scheduleNewMedicalAppointment}" aria-label="#{scheduleNewMedicalAppointment}"></h2>
+                <div class="d-flex justify-content-center align-items-center flex-column mt-4">
+                    <div class="mt-3">
+                        <img src="/img/schedule-appointment-preview.png" alt="doctor" class="img-fluid" style="width: 400px;">
+                        <div class="action-buttons d-flex justify-content-center align-items-center flex-column">
+                            <h5 th:text="#{scheduleHere}" aria-label="#{scheduleHere}"></h5>
+                            <a href="/patient/appointments/schedule" class="btn btn-primary mt-3" th:text="#{scheduleNewMedicalAppointmentButton}" aria-label="scheduleNewMedicalAppointmentButton"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show" id="agenda" role="tabpanel" aria-labelledby="agenda-tab">
+                <h2 class="mb-4" th:text="#{yourAppointmentsHistory}" aria-label="#{yourAppointmentsHistory}"></h2>
+                <div class="row">
+                    <div class="col-12 mb-5" th:if="${finishedAppointments.isEmpty()}">
+                        <div class="d-flex justify-content-center align-items-center flex-column mt-4">
+                            <div class="mt-3">
+                                <img src="/img/no-have-preview.png" alt="doctor" class="img-fluid" style="width: 400px;">
+                                <div class="action-buttons d-flex justify-content-center align-items-center flex-column">
+                                    <h5 th:text="#{noAppointmentsHistory}" aria-label="#{noAppointmentsHistory}"></h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3" th:each="appointment : ${finishedAppointments}">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="#{appointmentOf} + ${#messages.msg('appointment.type.' + appointment.doctor.medicalSpecialty)}"></h5>
+                                <p class="card-text">
+                                    <strong th:text="#{date}" aria-label="#{date}"></strong> <span th:text="${#temporals.format(appointment.date, 'dd/MM/yyyy')}"></span><br>
+                                    <strong th:text="#{time}" aria-label="#{time}"></strong> <span th:text="${#temporals.format(appointment.time, 'hh:mm a')}"></span><br>
+                                    <strong th:text="#{place}" aria-label="#{place}"></strong> <span th:text="${#messages.msg('appointment.place.' + appointment.place)}"></span><br>
+                                    <strong th:text="#{attendedBy}" aria-label="#{attendedBy}"></strong> <span th:text="${appointment.doctor.firstName + ' ' + appointment.doctor.lastName}"></span><br>
+                                </p>
+                                <div class="action-buttons justify-content-between">
+                                    <button th:text="#{moreDetails}" aria-label="#{moreDetails}" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#viewModalFinished" th:data-appointment-id="${appointment.id}" th:data-appointment-place="${#messages.msg('appointment.place.' + appointment.place)}" th:data-appointment-date="${appointment.date}" th:data-appointment-time="${#temporals.format(appointment.time, 'hh:mm a')}" th:data-appointment-doctor="${appointment.doctor.firstName + ' ' + appointment.doctor.lastName}"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="viewModalFinished" tabindex="-1" aria-labelledby="viewModalFinishedLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="viewModalFinishedLabel" th:text="#{appointmentDetails}" aria-label="#{appointmentDetails}"></h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p><strong th:text="#{date}" aria-label="#{date}"></strong> <span id="viewAppointmentDateFinished"></span></p>
+                                <p><strong th:text="#{time}" aria-label="#{time}"></strong> <span id="viewAppointmentTimeFinished"></span></p>
+                                <p><strong th:text="#{place}" aria-label="#{place}"></strong> <span id="viewAppointmentPlaceFinished"></span></p>
+                                <p><strong th:text="#{attendedBy}" aria-label="#{attendedBy}"></strong> <span id="viewAppointmentDoctorFinished"></span></p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{close}" aria-label="#{close}"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Bootstrap 5.3.3 JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/modal-appointments.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<html xmlns:th="http://www.thymeleaf.org">
+  <footer th:fragment="footer" id="footer" class="footer py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 mb-5">
+          <img src="/img/logo-2.png" width="180" height="120" alt="">
+        </div>
+        <div class="col-md-3 mb-5">
+          <h3 th:text="#{attentionLines}" aria-label="#{attentionLines}"></h3>
+          <hr>
+          <p>Linea nacional: 0000</p>
+          <p>Bogota: 0000</p>
+          <p>Medellin: 0000</p>
+          <p>Cali: 0000</p>
+          <p>Barranquilla: 0000</p>
+          <p>Bucaramanga: 0000</p>
+          <p>Neiva: 0000</p>
+          <p>Cartagena: 0000</p>
+        </div>
+        <div class="col-md-3 mb-5">
+          <h3 th:text="#{offices}" aria-label="#{offices}"></h3>
+          <hr>
+          <p>Bogota</p>
+          <p>Carrera 00 #00-00</p>
+          <p>Medellin</p>
+          <p>Carrera 00 #00-00</p>
+          <p>Neiva</p>
+          <p>Carrera 00 #00-00</p>
+        </div>
+        <div class="col-md-3">
+          <h3 th:text="#{socialNetworks}" aria-label="#{socialNetworks}"></h3>
+          <hr>
+          <a href="https://facebook.com" target="_blank"><i class="bi bi-facebook"></i> Facebook</a><br>
+          <a href="https://x.com" target="_blank"><i class="bi bi-twitter-x"></i> Twitter</a><br>
+          <a href="https://instagram.com" target="_blank"><i class="bi bi-instagram"></i> Instagram</a><br>
+        </div>
+      </div>
+    </div>
+</footer>
+</html>

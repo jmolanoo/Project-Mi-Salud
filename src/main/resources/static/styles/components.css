@@ -1,0 +1,82 @@
+/* Component styles */
+
+.home-navbar{
+    .navbar{
+        font-size: large;
+        
+        .btn-primary{
+            font-size: large;
+            background-color: #5eb08b;
+            border: solid 2px #5eb08b;
+        }
+        .btn-primary:active{
+            background-color: #4a8a6e;
+            border-color: #4a8a6e;
+        }
+        .btn-primary:hover{
+            background-color: #8dbfa8;
+            border: solid 2px #8dbfa8;
+        }
+        .btn-secondary{
+            font-size: large;
+        }
+    }
+}
+
+
+
+.footer{
+    background-color: #303432;
+    color: white;
+    font-weight: normal;
+    line-height: 1;
+    a{
+        text-decoration: none;
+        color: white;
+        line-height: 2;
+    }
+}
+
+.top-nav{
+    background-color: #5eb08b;
+    font-size: large;
+    a{
+        text-decoration: none;
+        color: black;
+    }
+    .nav-item:active{
+        color: #cbcaca;
+    }
+    .nav-item:hover{
+        color: #cbcaca;
+    }
+    .dropdown-item:hover{
+        color: black;
+        background-color: #cbcaca;
+    }
+    .btn-secondary{
+        font-size: large;
+        background-color: #cbcaca;
+        border-color: #cbcaca;
+        border-radius: 40px;
+    }
+}
+
+.patient-navbar{
+    .navbar{
+        background-color: #cbcaca;
+        .nav-link{
+            text-decoration: none;
+            color: black;
+            font-size: large;
+        }
+        .nav-link.active{
+            color: #5eb08b;
+            font-weight: bold;
+        }
+        .nav-link:hover{
+            color: #5eb08b;
+        }
+    }
+
+}

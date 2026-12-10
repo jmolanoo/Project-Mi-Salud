@@ -1,0 +1,37 @@
+<html xmlns:th="http://www.thymeleaf.org">
+  <!-- First navbar -->
+  <div th:fragment="portal-bar">
+    <div class="top-nav">
+      <nav class="nav p-3">
+        <img src="/img/logo-2.png" alt="" width="80" height="50">
+        <ul>
+          <div class="dropdown pt-1">
+            <a class="btn btn-secondary dropdown-toggle" th:text="#{lenguage}" aria-label="#{lenguage}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" th:href="@{/common/change-language?lang=es}">Español</a></li>
+              <li><a class="dropdown-item" th:href="@{/common/change-language?lang=en}">English</a></li>
+              <li><a class="dropdown-item" th:href="@{/common/change-language?lang=pt}">Portuguese</a></li>
+            </ul>
+          </div>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item dropdown pt-1">
+            <div class="btn btn-secondary dropdown-toggle px-4" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: black;">
+              <img th:src="@{${user.profilePicturePath}}" alt="profile picture" class="img-fluid rounded-circle me-2" style="width: 30px; height: 30px;">
+              <a th:text="${user.firstName}" aria-label="#{user}"></a>
+              
+            </div>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                  <li><a th:text="#{profile}" class="dropdown-item" href="/common/user-profile" aria-label="#{profile}"></a></li>
+                  <li><a th:text="#{help}" class="dropdown-item" href="#" aria-label="#{help}"></a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <form th:action="@{/logout}" method="post">
+                      <button type="submit" class="dropdown-item" th:text="#{logout}" aria-label="#{logout}"></button>
+                  </form>
+              </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</html>

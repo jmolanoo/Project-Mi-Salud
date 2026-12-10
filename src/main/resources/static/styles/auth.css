@@ -1,0 +1,47 @@
+.nav{
+    background-color: #5eb08b;
+    .nav-link{
+        color: black;
+        font-size: large;
+    }
+    .nav-link:active{
+        color: white;
+    }
+    .nav-link:hover{
+        color: white;
+    }
+}
+
+.container{
+    
+    width: 600px;
+}
+
+.card{
+    background-color: #f8f9fa;
+    border: solid 2px #5eb08b;
+}
+
+h1{
+    font-size: 30px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Login form */
+form{
+    .btn-primary{
+        font-size: large;
+        background-color: #5eb08b;
+        border: solid 2px #5eb08b;
+    }
+    .btn-primary:active{
+        background-color: #4a8a6e;
+        border-color: #4a8a6e;
+    }
+    .btn-primary:hover{
+        background-color: #8dbfa8;
+        border: solid 2px #8dbfa8;
+    }
+}
