@@ -1,0 +1,7 @@
+target/
+.git/
+*.log
+documents/
+profile-pictures/
+.idea/
+*.iml

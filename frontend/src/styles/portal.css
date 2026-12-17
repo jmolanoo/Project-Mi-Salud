@@ -1,0 +1,513 @@
+/* Portal pages, Bento Dashboards, MediFlex Scheduling & Clinical UI styles */
+
+.portal-shell h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-family: var(--ms-font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ms-ink);
+}
+
+.portal-shell h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+}
+
+/* Vibrant Gradient Welcome Hero Banner (MedBoard / Mockup 2 & 4 inspired) */
+.ms-welcome-hero {
+  background: var(--ms-gradient-brand);
+  border-radius: var(--ms-radius-xl);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(30, 127, 116, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ms-welcome-hero::before {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
+  top: -90px;
+  right: 12%;
+  pointer-events: none;
+}
+
+.ms-welcome-hero::after {
+  content: '';
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167, 218, 194, 0.24) 0%, transparent 72%);
+  bottom: -70px;
+  left: -40px;
+  pointer-events: none;
+}
+
+.ms-welcome-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.ms-welcome-title {
+  font-family: var(--ms-font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.ms-welcome-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.98rem;
+  max-width: 54ch;
+  margin-bottom: 0;
+}
+
+.ms-welcome-img {
+  max-height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(15, 45, 40, 0.22));
+  animation: msFloatSoft 6s ease-in-out infinite;
+}
+
+/* Bento Service Cards (Mockup 2 quick-action tiles) */
+.ms-service-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-lg);
+  box-shadow: var(--ms-shadow-sm);
+  text-decoration: none;
+  color: var(--ms-ink);
+  height: 100%;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ms-service-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ms-shadow-md);
+  border-color: rgba(42, 157, 143, 0.38);
+  color: var(--ms-primary-dark);
+}
+
+.ms-service-img {
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.ms-service-tile:hover .ms-service-img {
+  transform: scale(1.06);
+}
+
+.ms-service-label {
+  font-family: var(--ms-font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.ms-service-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ms-slate-soft);
+  color: var(--ms-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ms-service-tile:hover .ms-service-arrow {
+  background: var(--ms-primary);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* KPI Bento Tiles (Mockup 1 Frijo.UIX inspired) */
+.ms-kpi-tile {
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-lg);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--ms-shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-kpi-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ms-shadow-md);
+}
+
+.ms-kpi-tile--accent {
+  background: linear-gradient(145deg, #eefaf6 0%, #ffffff 100%);
+  border: 1.5px solid rgba(42, 157, 143, 0.4);
+}
+
+.ms-kpi-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.ms-kpi-icon--mint,
+.ms-kpi-icon--sky {
+  background: var(--ms-mint-soft);
+  color: var(--ms-primary-dark);
+}
+.ms-kpi-icon--amber,
+.ms-kpi-icon--slate {
+  background: #f2f6f6;
+  color: #3d5259;
+}
+.ms-kpi-icon--coral {
+  background: #fdecec;
+  color: #b92b2b;
+}
+
+.ms-kpi-value {
+  font-family: var(--ms-font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--ms-ink);
+}
+
+.ms-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ms-ink-muted);
+}
+
+/* Right Patient Snapshot Panel (Mockup 2 MedBoard inspired) */
+.ms-snapshot-card {
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-xl);
+  padding: 1.45rem;
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-snapshot-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ms-mint-soft);
+  box-shadow: 0 6px 18px rgba(42, 157, 143, 0.18);
+}
+
+.ms-vital-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  background: var(--ms-surface-soft);
+  border: 1px solid var(--ms-border);
+  border-radius: 16px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+}
+
+.ms-vital-strip-item + .ms-vital-strip-item {
+  border-left: 1px solid var(--ms-border);
+}
+
+/* Highlight Next Patient / Appointment Card */
+.ms-featured-card {
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-lg);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-card-highlighted {
+  border: 2px solid var(--ms-primary) !important;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(42, 157, 143, 0.14);
+}
+
+.ms-card-top-banner {
+  background: var(--ms-primary);
+  color: #ffffff;
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* MediFlex Scheduling UI (Mockup 3 inspired) */
+.ms-stepper-card {
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-lg);
+  padding: 1.1rem 1.35rem;
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-spec-card {
+  background: var(--ms-surface);
+  border: 1.5px solid var(--ms-border);
+  border-radius: var(--ms-radius-lg);
+  padding: 1rem 1.15rem;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.ms-spec-card:hover {
+  border-color: rgba(42, 157, 143, 0.45);
+  transform: translateY(-2px);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-spec-card.is-selected {
+  border-color: var(--ms-primary);
+  background: linear-gradient(145deg, #edfaf5 0%, #ffffff 100%);
+  box-shadow: var(--ms-shadow-glow);
+}
+
+.ms-date-chip {
+  border-radius: 14px;
+  padding: 0.55rem 0.95rem;
+  border: 1.5px solid var(--ms-border);
+  background: var(--ms-surface);
+  color: var(--ms-ink);
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s ease;
+}
+
+.ms-date-chip:hover {
+  border-color: var(--ms-primary);
+  background: var(--ms-mint-soft);
+}
+
+.ms-date-chip.is-active {
+  background: var(--ms-gradient-brand);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(42, 157, 143, 0.28);
+}
+
+.ms-doctor-card {
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--ms-shadow-sm);
+  height: 100%;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ms-doctor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ms-shadow-md);
+}
+
+.ms-doctor-card-banner {
+  background: linear-gradient(120deg, #e5f6f0 0%, #eef5ff 100%);
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 0.55rem;
+}
+
+.ms-slot-pill {
+  border-radius: 12px;
+  border: 1.5px solid rgba(42, 157, 143, 0.28);
+  background: var(--ms-surface-soft);
+  color: var(--ms-primary-dark);
+  font-family: var(--ms-font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.52rem 0.5rem;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+
+.ms-slot-pill:hover:not(:disabled) {
+  background: var(--ms-gradient-brand);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(42, 157, 143, 0.26);
+}
+
+/* Segmented pills / tabs */
+.portal-shell .nav-pills {
+  background: var(--ms-surface);
+  padding: 0.35rem;
+  border-radius: 14px;
+  border: 1px solid var(--ms-border);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.portal-shell .nav-pills .nav-link {
+  color: var(--ms-ink-muted);
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.48rem 1rem;
+  transition: all 0.18s ease;
+}
+
+.portal-shell .nav-pills .nav-link:hover {
+  color: var(--ms-primary-dark);
+  background-color: var(--ms-mint-soft);
+}
+
+.portal-shell .nav-pills .nav-link.active,
+.portal-shell .nav-pills .show > .nav-link {
+  background: var(--ms-gradient-brand);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.24);
+}
+
+/* Pagination */
+.portal-shell .pagination {
+  gap: 0.3rem;
+}
+
+.portal-shell .page-link {
+  color: var(--ms-ink);
+  border-radius: 10px !important;
+  border: 1px solid var(--ms-border);
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+}
+
+.portal-shell .page-link:hover {
+  color: var(--ms-primary-dark);
+  background-color: var(--ms-mint-soft);
+}
+
+.portal-shell .page-item.active .page-link {
+  background: var(--ms-gradient-brand);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Messaging Bubbles */
+.ms-thread-item {
+  border-radius: 14px !important;
+  border: 1px solid var(--ms-border) !important;
+  margin-bottom: 0.55rem;
+  padding: 0.9rem 1rem;
+  transition: all 0.18s ease;
+}
+
+.ms-thread-item:hover {
+  background-color: var(--ms-surface-soft);
+  border-color: rgba(42, 157, 143, 0.35) !important;
+}
+
+.ms-thread-item.active {
+  background: var(--ms-gradient-brand) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(42, 157, 143, 0.24);
+}
+
+.ms-chat-bubble {
+  max-width: 82%;
+  border-radius: 18px;
+  padding: 0.8rem 1rem;
+  box-shadow: var(--ms-shadow-xs);
+}
+
+.ms-chat-bubble--mine {
+  margin-left: auto;
+  background: linear-gradient(135deg, #dff5ee 0%, #eaf9f4 100%);
+  border: 1px solid rgba(42, 157, 143, 0.22);
+  border-bottom-right-radius: 4px;
+}
+
+.ms-chat-bubble--other {
+  margin-right: auto;
+  background: #ffffff;
+  border: 1px solid var(--ms-border);
+  border-bottom-left-radius: 4px;
+}
+
+/* Profile Avatars & PDF Box */
+.profile-avatar-lg {
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 4px solid var(--ms-mint-soft);
+  box-shadow: var(--ms-shadow-md);
+}
+
+.profile-avatar-xl {
+  width: 280px;
+  height: 280px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 4px solid var(--ms-mint-soft);
+  box-shadow: var(--ms-shadow-md);
+}
+
+@media (max-width: 767.98px) {
+  .profile-avatar-xl {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+.pdf-preview-box {
+  width: 100%;
+  height: 253px;
+  border: 1px solid var(--ms-border);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background-color: #ffffff;
+}

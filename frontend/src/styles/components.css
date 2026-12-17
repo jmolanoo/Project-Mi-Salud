@@ -1,0 +1,392 @@
+/* App Shell, Navigation, HomeNavbar & Footer styles */
+
+/* Sticky Glass Home Navbar */
+.home-navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ms-border);
+  transition: box-shadow 0.25s ease;
+}
+
+.home-navbar .navbar {
+  padding: 0.65rem 0;
+  font-size: 0.96rem;
+}
+
+.home-navbar .nav-link {
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+  color: var(--ms-ink-muted);
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem !important;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.home-navbar .nav-link:hover,
+.home-navbar .nav-link.active {
+  color: var(--ms-primary-dark);
+  background-color: var(--ms-mint-soft);
+}
+
+/* Modern Dark Slate Footer */
+.footer {
+  background: var(--ms-gradient-dark);
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+  line-height: 1.5;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 176, 139, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.footer h3,
+.footer h5 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.footer hr {
+  border-color: rgba(255, 255, 255, 0.16);
+  opacity: 1;
+  margin: 0.75rem 0 1rem;
+}
+
+.footer p {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.footer a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer a:hover {
+  color: #ffffff;
+  background: rgba(94, 176, 139, 0.28);
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.84rem;
+}
+
+/* ======================================================
+   PORTAL APP SHELL (Mockups 1, 2, 4 & 5 inspired)
+   ====================================================== */
+.ms-app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--ms-canvas);
+}
+
+.ms-sidebar {
+  width: 262px;
+  flex-shrink: 0;
+  background: var(--ms-gradient-dark);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1.15rem 0.9rem;
+  z-index: 1040;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 6px 0 32px rgba(15, 30, 35, 0.1);
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-sidebar.is-collapsed {
+  width: 84px;
+  padding: 1.15rem 0.65rem;
+}
+
+.ms-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.25rem 0.4rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+}
+
+.ms-sidebar.is-collapsed .ms-sidebar-brand {
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ms-sidebar-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  min-width: 0;
+}
+
+.ms-sidebar-collapse-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ms-sidebar-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.ms-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 2px;
+}
+
+.ms-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.76);
+  text-decoration: none;
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+  font-size: 0.91rem;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ms-sidebar.is-collapsed .ms-sidebar-link {
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.ms-sidebar-link i {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.ms-sidebar-link:hover {
+  background-color: var(--ms-sidebar-hover);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.ms-sidebar.is-collapsed .ms-sidebar-link:hover {
+  transform: scale(1.04);
+}
+
+.ms-sidebar-link.active {
+  background-color: var(--ms-sidebar-active-bg);
+  color: var(--ms-sidebar-active-text);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.ms-sidebar-link.active i {
+  color: var(--ms-primary);
+}
+
+.ms-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 28, 33, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1035;
+}
+
+/* Main Content Area + Top Bar */
+.ms-main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgba(242, 247, 246, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ms-border);
+  padding: 0.78rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ms-topbar-title {
+  font-family: var(--ms-font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ms-ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.ms-topbar-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.85rem;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ms-ink-muted);
+  box-shadow: var(--ms-shadow-xs);
+}
+
+.ms-topbar-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  color: var(--ms-ink);
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+  font-size: 0.86rem;
+  box-shadow: var(--ms-shadow-xs);
+  transition: all 0.18s ease;
+}
+
+.ms-topbar-pill-btn:hover,
+.ms-topbar-pill-btn:focus-visible {
+  background: #ffffff;
+  border-color: rgba(42, 157, 143, 0.35);
+  color: var(--ms-primary-dark);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-topbar-icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ms-pulse-badge {
+  animation: msPulseDot 2s infinite;
+}
+
+.ms-avatar-trigger {
+  padding: 0.25rem 0.85rem 0.25rem 0.3rem;
+}
+
+.ms-avatar-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ms-mint-soft);
+}
+
+.ms-notif-popover {
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+  max-height: 430px;
+  overflow-y: auto;
+  right: 0;
+  top: calc(100% + 8px);
+  position: absolute;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--ms-border);
+  box-shadow: var(--ms-shadow-lg);
+  padding: 0.65rem;
+  animation: msScaleIn 0.18s ease both;
+  z-index: 1050;
+}
+
+.ms-notif-item {
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.16s ease;
+}
+
+.ms-notif-item.is-unread {
+  background-color: var(--ms-mint-soft);
+}
+
+.ms-main-content {
+  flex: 1;
+  padding: 1.5rem 1.5rem 2.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .ms-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 268px !important;
+    transform: translateX(-105%);
+  }
+
+  .ms-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .ms-topbar {
+    padding: 0.7rem 1rem;
+  }
+
+  .ms-main-content {
+    padding: 1rem 0.5rem 2rem;
+  }
+}

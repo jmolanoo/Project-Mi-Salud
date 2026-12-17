@@ -1,0 +1,140 @@
+/* Split-screen Auth Layout & Form Card styles */
+
+.ms-auth-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #e9f5f2 0%, #f4f9f8 50%, #eef5fa 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-nav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ms-border);
+  padding: 0.75rem 1.5rem;
+}
+
+.auth-nav .nav-link {
+  color: var(--ms-ink-muted);
+  font-family: var(--ms-font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.auth-nav .nav-link:hover,
+.auth-nav .nav-link:focus-visible {
+  color: var(--ms-primary-dark);
+  background-color: var(--ms-mint-soft);
+}
+
+.ms-auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.ms-auth-split {
+  width: 100%;
+  max-width: 980px;
+  background: var(--ms-surface);
+  border-radius: 28px;
+  border: 1px solid var(--ms-border);
+  box-shadow: var(--ms-shadow-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  animation: msFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ms-auth-visual {
+  background: var(--ms-gradient-brand);
+  color: #ffffff;
+  padding: 2.5rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-auth-visual::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 72%);
+  top: -70px;
+  right: -70px;
+  pointer-events: none;
+}
+
+.ms-auth-visual-img {
+  max-width: 290px;
+  width: 100%;
+  margin: 1.5rem auto 0;
+  border-radius: 20px;
+  box-shadow: 0 18px 36px rgba(15, 42, 46, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.45rem;
+  object-fit: cover;
+}
+
+.ms-auth-form-panel {
+  padding: 2.5rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-container {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.auth-card {
+  background-color: var(--ms-surface);
+  border: none;
+  box-shadow: none;
+}
+
+.auth-card h1 {
+  font-size: 1.75rem;
+  font-family: var(--ms-font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ms-ink);
+}
+
+.ms-auth-links a {
+  color: var(--ms-primary-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.ms-auth-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 991.98px) {
+  .ms-auth-split {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .ms-auth-visual {
+    display: none;
+  }
+
+  .ms-auth-form-panel {
+    padding: 2rem 1.4rem;
+  }
+}
