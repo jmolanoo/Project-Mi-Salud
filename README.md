@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/MySQL-8.4-2a9d8f?style=for-the-badge&logo=mysql&logoColor=ffffff" alt="MySQL 8.4"/>
   <img src="https://img.shields.io/badge/Docker-Compose-182a30?style=for-the-badge&logo=docker&logoColor=5eb08b" alt="Docker"/>
   <img src="https://img.shields.io/badge/Estándar-HL7_FHIR_%2B_PDF-2a9d8f?style=for-the-badge" alt="HL7 FHIR"/>
+  <a href="https://github.com/jmolanoo/Project-Mi-Salud/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jmolanoo/Project-Mi-Salud/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI Status"/></a>
+  <a href="https://github.com/jmolanoo/Project-Mi-Salud/actions/workflows/ci.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jmolanoo/Project-Mi-Salud/badges/coverage.json&style=for-the-badge" alt="Cobertura"/></a>
 </p>
 
 <p align="center">
@@ -118,6 +120,27 @@
 | **Base de Datos** | MySQL 8.4 con datos clínicos semilla automáticos (`DataInitializerService`) |
 | **Documentos & Estándares** | OpenPDF / PDFBox (órdenes, AVS y certificados), exportación HL7 FHIR R4 JSON |
 | **Despliegue** | Docker Compose (`frontend` Nginx 1.27, `backend` API REST `/api/v1`, `mysql` 8.4) |
+
+---
+
+## Pruebas y Cobertura
+
+La plataforma cuenta con **35 pruebas automatizadas** en el backend ejecutadas en cada `push` con **GitHub Actions** sobre perfil `test` (H2 en modo MySQL) y reporte de cobertura generado por **JaCoCo**:
+
+| Capa | Cantidad | Herramientas y alcance |
+| :--- | :--- | :--- |
+| **Backend (Clínico & RBAC)** | **35 pruebas** (`12` archivos) | `JUnit 5` + `Spring Boot Test` + `Spring Security Test` (4 portales RBAC, agendamiento, telemedicina, SOAP, autorizaciones SLA, PDF y HL7 FHIR) |
+| **Cobertura & Frontend** | Reporte `JaCoCo` + `tsc` + `Vite` | Cobertura de líneas en `backend/target/site/jacoco/index.html` y verificación estricta de tipos TypeScript (`tsc --noEmit`) + build en cada `push` |
+
+```bash
+# Ejecutar las 35 pruebas JUnit y generar el reporte HTML de JaCoCo
+cd backend
+./mvnw test
+
+# Verificar tipado TypeScript y build de producción del frontend
+cd frontend
+npm install && npm run build
+```
 
 ---
 
